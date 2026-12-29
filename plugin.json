@@ -1,0 +1,118 @@
+{
+  "id": "openai-llm",
+  "name": "OpenAI-LLM",
+  "version": "2.3.0",
+  "description": "Чат, распознавание речи и озвучка через OpenAI-совместимый сервер (проверено с LiteLLM). Один плагин для «Своего пайплайна (STT → LLM → TTS)»: инструменты и веб-поиск в чате, отдельные адреса и ключи для STT и TTS.",
+  "kind": "rust",
+  "main": "plugin",
+  "arch": "arm64",
+  "api": 1,
+  "category": "assistant",
+  "icon": "bolt",
+  "provides": [
+    "llm",
+    "stt",
+    "tts"
+  ],
+  "min_core": "0.11.9",
+  "live_page": true,
+  "settings": [
+    {
+      "key": "base_url",
+      "label": "Адрес сервера",
+      "type": "text",
+      "default": "http://127.0.0.1:4000/v1",
+      "hint": "OpenAI-совместимый адрес, только http://. Например http://127.0.0.1:4000/v1 (LiteLLM)",
+      "required": true
+    },
+    {
+      "key": "api_key",
+      "label": "API-ключ",
+      "type": "password",
+      "hint": "Ключ сервера. Пустое поле при сохранении оставляет прежний ключ.",
+      "required": true
+    },
+    {
+      "key": "llm_model",
+      "label": "Модель для чата (LLM)",
+      "type": "text",
+      "default": "gpt-4o-mini",
+      "hint": "Например gpt-4o-mini"
+    },
+    {
+      "key": "stt_model",
+      "label": "Модель распознавания (STT)",
+      "type": "text",
+      "default": "whisper-1",
+      "hint": "Например whisper-1"
+    },
+    {
+      "key": "stt_base_url",
+      "label": "Свой адрес STT (необязательно)",
+      "type": "text",
+      "hint": "Например http://127.0.0.1:8000/v1. Пусто — общий адрес"
+    },
+    {
+      "key": "stt_api_key",
+      "label": "Свой ключ STT (необязательно)",
+      "type": "password",
+      "hint": "Если STT на другом сервере. Пусто — общий ключ (только для того же адреса)"
+    },
+    {
+      "key": "tts_model",
+      "label": "Модель озвучки (TTS)",
+      "type": "text",
+      "default": "tts-1",
+      "hint": "Например tts-1 или gpt-4o-mini-tts"
+    },
+    {
+      "key": "tts_voice",
+      "label": "Голос озвучки",
+      "type": "text",
+      "default": "alloy",
+      "hint": "Например alloy, echo, fable, onyx, nova, shimmer. Зависит от модели"
+    },
+    {
+      "key": "tts_base_url",
+      "label": "Свой адрес TTS (необязательно)",
+      "type": "text",
+      "hint": "Например http://127.0.0.1:8000/v1. Пусто — общий адрес"
+    },
+    {
+      "key": "tts_api_key",
+      "label": "Свой ключ TTS (необязательно)",
+      "type": "password",
+      "hint": "Если TTS на другом сервере. Пусто — общий ключ (только для того же адреса)"
+    },
+    {
+      "key": "language",
+      "label": "Язык распознавания",
+      "type": "text",
+      "default": "ru",
+      "hint": "ru — русский; пусто или auto — автоопределение"
+    },
+    {
+      "key": "max_tokens",
+      "label": "Лимит ответа LLM, токенов",
+      "type": "number",
+      "hint": "0 или пусто — не передавать (решает сервер)"
+    },
+    {
+      "key": "web_search",
+      "label": "Веб-поиск (web_search сервера)",
+      "type": "bool",
+      "default": false,
+      "hint": "Добавлять в запрос инструмент web_search: поиск выполняет сервер, модель ссылается на источники. Работает, если модель это поддерживает."
+    }
+  ],
+  "actions": [
+    {
+      "id": "test-connection",
+      "label": "Проверить связь"
+    },
+    {
+      "id": "show-key",
+      "label": "Показать маску"
+    }
+  ]
+}
