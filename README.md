@@ -6,7 +6,7 @@
 Писал под LiteLLM — с ним всё и проверял. Модели для чата проверены через
 провайдеров **anymodel.org**, **Justcode** и **Relay.fast**. Должно работать и с
 любым другим OpenAI-совместимым шлюзом (`/chat/completions`,
-`/audio/transcriptions`, `/audio/speech`), но это без гарантии.
+`/audio/transcriptions`, `/audio/speech`).
 
 ## Что умеет
 
